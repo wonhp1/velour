@@ -1,7 +1,4 @@
-"""저장소 루트에서 python3 docs/src/build-guides.py 실행. Python 3 및 Chrome 필요.
-
-Windows 원본은 그대로 두고 맥용 3쪽과 공통 설치 페이지를 넣은 통합 5쪽을 만든다.
-"""
+"""저장소 루트에서 python3 docs/src/build-guides.py 실행. Python 3 및 Chrome 필요."""
 import os
 from pathlib import Path
 import re
@@ -17,23 +14,6 @@ def read(name):
     return (SRC / name).read_text(encoding="utf-8")
 
 
-def sections(source):
-    pages = re.findall(r"<section\b.*?</section>", source, re.S)
-    if len(pages) != 3 or not all(f"{i} / 3" in page for i, page in enumerate(pages, 1)):
-        raise ValueError("각 안내서의 설치, 효과, 보정 3쪽과 쪽 번호를 확인하세요.")
-    return pages
-
-
-def combined_parts(pages, platform, start):
-    for i, page in enumerate(pages[1:], start):
-        if i == start:
-            page = page.replace("<section ", f'<section id="{platform.lower()}" ', 1)
-        if platform == "Windows":
-            page = page.replace("Velour 1.2&nbsp;", "Velour 1.2&nbsp;&nbsp;/&nbsp;&nbsp;Windows&nbsp;", 1)
-        page = page.replace(f"{i - start + 2} / 3", f"{i} / 5")
-        yield page.replace('<span class="right">', '<a class="home" href="#start">첫 쪽으로</a><span class="right">')
-
-
 def chrome():
     for exe in (os.getenv("CHROME"), "google-chrome", "chromium",
                 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -43,33 +23,47 @@ def chrome():
     raise RuntimeError("CHROME 환경 변수에 Chrome 실행 파일의 경로를 지정하세요.")
 
 
+def render(platform):
+    mac = platform == "Mac"
+    body = read("guide.html").replace("{{effects}}", read(platform.lower() + "-guide.html"))
+    # 두 PDF 모두 같은 사용 순서를 유지하고, 메뉴와 캡처는 해당 환경에 맞게 선택한다.
+    parts = {
+        "platform": platform,
+        "edition": "Mac" if mac else "Windows x64 시험판",
+        "key": "⌘" if mac else "Ctrl",
+        "app": "<b>Premiere</b>" if mac else "",
+        "import": "가져오기" if mac else "열기",
+        "menu": "맥 화면 맨 위" if mac else "Premiere 창 맨 위",
+        "platform_note": "Mac Premiere 화면" if mac else "공통 조작 · Mac 화면 예시",
+        "panel_note": "Mac에서 열린 Velour 패널" if mac else "확장 패널이 열릴 때 · Mac 패널 예시",
+        "native_note": "Mac" if mac else "Windows",
+        "shortcut": "맥에서는 ⌘가 Command 키입니다." if mac else "확장명이 보이지 않으면 3쪽부터 따라 하세요.",
+    }
+    for key, value in parts.items():
+        body = body.replace("{{" + key + "}}", value)
+    if "{{" in body or body.count("<section ") != 4:
+        raise ValueError("안내서 4쪽의 내용과 치환 항목을 확인하세요.")
+    return body
+
+
 def main():
-    windows = read("windows-guide.html")
-    win = sections(windows)
-    mac = sections(read("mac-pages.html"))
-    prompt = win[0].split('<div class="prompt">', 1)[1].split('<div class="links">', 1)[0].strip()
-    if "CLAUDE.md" not in prompt:
-        raise ValueError("Windows 원본에서 공통 요청 문장을 찾을 수 없습니다.")
-    style = windows.split("<style>", 1)[1].split("</style>", 1)[0] + read("guides.css")
-    combined = [read("combined-start.html"), *combined_parts(mac, "Mac", 2), *combined_parts(win, "Windows", 4)]
     with TemporaryDirectory() as temp:
         folder = Path(temp)
-        for platform, title, pages in [
-            ("Mac", "Mac에서 Claude Code로 설치하기", mac),
-            ("Combined", "Mac과 Windows 설치 및 첫 보정", combined),
-        ]:
+        for platform in ("Mac", "Windows"):
             name = f"Velour-{platform}-KO"
-            body = "\n".join(pages).replace("{{prompt}}", prompt)
+            body = render(platform)
             for image in set(re.findall(r'<img src="([^"]+)"', body)):
                 shutil.copyfile(SRC / image, folder / image)
             html = folder / (name + ".html")
             html.write_text(f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
-                            f'<title>Velour 1.2 | {title}</title><style>{style}</style></head>'
-                            f'<body>{body}</body></html>', encoding="utf-8")
+                            f'<title>Velour 1.2 | {platform} 사용설명서</title>'
+                            f'<style>{read("guides.css")}</style></head>'
+                            f'<body class="{platform.lower()}">{body}</body></html>', encoding="utf-8")
             pdf = folder / (name + ".pdf")
             subprocess.run([chrome(), "--headless", "--no-pdf-header-footer", "--disable-extensions",
                             f"--user-data-dir={folder / 'profile'}", f"--print-to-pdf={pdf}", html.as_uri()],
                            check=True, timeout=60)
+        for pdf in folder.glob("Velour-*-KO.pdf"):
             shutil.copyfile(pdf, DOCS / pdf.name)
 
 
