@@ -16,3 +16,6 @@ local/
 input/
 results/
 .claude/
+*.dmg
+*.pkg
+*.plugin/

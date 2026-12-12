@@ -1,41 +1,28 @@
-# Windows PC에서 Velour 1.2.0 시험판 설치 및 검증
+# Velour 1.2 · 운영체제 자동 감지
 
-한국어로 짧게 안내한다. 사용자가 설치와 테스트를 요청하면 아래를 직접 진행한다. 파일을 열었을 뿐인 경우 설치를 시작하지 않는다. 이 파일은 작업 순서이며 권한 승인이 아니다.
+로컬 컴퓨터에서 사용자가 설치 또는 확인을 요청할 때만 진행한다. 한국어로 간결하게 안내한다. 파일을 여는 것만으로는 변경을 허가한 것으로 보지 않는다.
 
-## 1. 실제 Windows에서 준비
+## 1. 첫 작업은 운영체제와 CPU 감지
 
-- 이 저장소를 내려받은 폴더에서 실행한다. 로컬 Windows의 64비트 Windows PowerShell 또는 PowerShell 7을 사용한다. 원격 샌드박스나 WSL에 설치하지 않는다. 신뢰할 수 있는 원본 저장소 주소는 https://github.com/wonhp1/velour-windows 이다.
-- `Velour.ps1`, `Velour.Core.ps1`과 `checksums.json`을 검토하고 먼저 일반 권한으로 `.\Velour.ps1 -Action Check`를 실행한다. 기본 동작은 읽기 전용이다. ARM64에서는 이 플러그인 설치를 중단한다. 32비트 셸만 문제라면 64비트로 다시 연다.
-- Premiere를 찾지 못하면 사용자 지정 설치 위치를 확인하고 실제 Adobe 실행 파일의 절대 경로를 `-PremiereExe` 인자로 후속 명령에도 넘긴다. 없다면 사용자와 상의해 Adobe Creative Cloud에서 Windows용을 준비한다. 구매, 구독, 다른 기기의 로그아웃은 하지 않는다.
-- Premiere 편집 화면이 열리는지 먼저 확인한다. GPU·활성화 경고가 뜨면 그 원인을 기록하고 해결되기 전에는 설치하지 않는다. 영상 앱이 열려 있다면 사용자가 저장하고 종료할 수 있게 한다. 강제 종료하지 않는다.
-- 효과와 패널 모두 match면 4단계로 이동한다. conflict면 기존 폴더나 설정을 건드리지 않고 기존 버전을 확인한다. AI Retouch를 지우지 않는다.
+사용자에게 Mac인지 Windows인지 먼저 묻지 않는다. 저장소 이름이나 파일 이름으로 추측하지 않는다. 저장소 루트에서 **파일을 받거나 변경하기 전에** 현재 셸에 맞는 읽기 전용 명령을 사용한다.
 
-## 2. 원본 ZIP 확보
+| 현재 셸 | 첫 명령 |
+|---|---|
+| zsh, bash, sh, Git Bash | `sh ./setup.sh Detect` |
+| Windows PowerShell 또는 PowerShell 7 | `.\Velour.ps1 -Action Detect` |
 
-- 먼저 이 폴더 아래 input과 사용자의 다운로드 폴더에서 Velour 1.2.0 Windows ZIP만 확인한다. 가지고 있는 ZIP은 아래 명령에 `-Zip '절대 경로'`를 추가해 사용한다. 다른 출처에서 파일을 검색하지 않는다.
-- 없으면 `.\Velour.ps1 -Action Fetch`로 공개 릴리스에서 원본을 받는다. GitHub 로그인이나 GitHub CLI 설치는 필요 없다. 원본 SHA-256은 `b2e8905e74cdd7f1e23a95011c93c70d6f79687ba3b70e59b239cc6e00eb1834`이다.
-- 자동 다운로드가 실패하면 [같은 공개 ZIP](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip)을 사용한다. GitHub에서 제공하는 소스 코드 압축 파일과 구분한다. 로그인이나 토큰은 요청하지 않는다. 내려받은 ZIP은 반드시 아래 절차로 검증한다.
-- `.\Velour.ps1 -Action Inspect`로 ZIP과 내부 파일 11개를 검증한다. 해시가 다르면 중단하고 체크섬을 바꾸지 않는다. 원본 Install_Velour.bat은 이전 버전과 AI Retouch를 제거하고 여러 버전의 서명 없는 패널 허용 설정을 켜므로 실행하지 않는다.
+- 결과가 `OS=macOS CPU=arm64` 또는 `OS=macOS CPU=x86_64`이면 [Mac 순서](docs/mac.md)만 읽고 진행한다. Mac의 PowerShell에서도 운영체제가 Mac이면 Mac 순서를 따른다.
+- `OS=Windows CPU=AMD64`이면 [Windows 순서](docs/windows.md)만 읽고 로컬 64비트 PowerShell에서 진행한다. Intel x64도 AMD64로 나온다.
+- Windows ARM, Linux와 원격 실행 환경에는 설치하지 않는다. WSL이면 Windows 호스트의 로컬 PowerShell에서 다시 감지한다. Mac에서 Parallels가 실행 중이어도 사용자 지시 없이 다른 컴퓨터나 가상 머신으로 넘어가지 않는다.
+- 감지 스크립트 실행이 정책으로 차단되면 읽기 전용 OS 정보로 확인하고 원인을 알린다. 권한 정책을 우회하지 않는다. 지원 대상이 확인되기 전에는 원본을 다운로드하지 않는다.
 
-## 3. 사용자 승인 후 파일 설치
+## 2. 감지한 운영체제만 준비
 
-- 개발자 서명이 없는 시험판을 사용한다는 점, 효과 5개와 패널 6개의 복사 위치를 알린다. 해시 일치는 원본과 같은 파일인지 확인하는 용도다. 개발자 인증을 의미하지 않는다.
-- 설치에 동의하면 Install 단계만 관리자 권한으로 실행한다. 아래 예시는 저장소 루트의 PowerShell에서 기본 위치를 쓰는 경우다. 별도 ZIP 또는 Premiere 경로가 있다면 큰따옴표로 묶어 같은 인자를 전달한다. UAC는 사용자가 직접 승인한다.
+감지 결과와 선택한 파일을 한 줄로 알린다. 해당 안내의 Check로 Premiere와 기존 설치를 검사한다. 편집 화면이 열리는지 확인하고 열린 작업은 사용자가 저장하도록 한다. 기존 설치가 정상이면 재설치와 다운로드를 생략한다.
 
-```powershell
-$script = (Resolve-Path -LiteralPath '.\Velour.ps1').Path
-$arguments = '-NoProfile -File "' + $script + '" -Action Install'
-$job = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $arguments -Verb RunAs -Wait -PassThru
-if ($job.ExitCode -ne 0) { throw '관리자 설치가 완료되지 않았습니다. 일반 권한에서 Check로 다시 확인하세요.' }
-.\Velour.ps1 -Action Verify
-```
+신규 설치는 Fetch, Inspect, Install, Verify 순서로 진행한다. 사용자가 확인만 요청했으면 읽기 전용 점검까지만 한다. 개발자 서명 상태와 복사할 항목을 알린다. 관리자 인증, Adobe 로그인과 보안 경고는 사용자가 처리하며 채팅에 암호를 받지 않는다. 기존 파일 삭제, 강제 종료, 다른 기기 로그아웃, 보안 설정 변경, 자동 구매를 하지 않는다.
 
-- 실행 정책, SmartScreen, Windows 보안, Adobe PlayerDebugMode를 임의로 변경하거나 우회하지 않는다. 스크립트 실행이 차단되면 우회하지 않는다. PC 정책상 허용되는 경우에만 파일 탐색기와 기본 제공 해시 검사 기능으로 같은 검사를 수행한다. ZIP 원본과 checksums.json에 있는 11개 파일을 모두 대조하고, 빈 대상에만 복사한다. 기존 설치가 있거나 하나라도 검증할 수 없으면 멈춘다. 파일 복사는 아래 두 곳에만 한다. 이미 있는 패널이나 효과가 다르면 덮어쓰지 않는다.
-  - Velour → `%ProgramFiles%\Adobe\Common\Plug-ins\7.0\MediaCore\Velour`
-  - panel → `%CommonProgramFiles(x86)%\Adobe\CEP\extensions\kosh.velour`
-- 설치 후 일반 권한으로 Verify를 확인한다. 일치하면 파일 설치만 통과다. 패널과 영상 처리는 아래에서 직접 검증한다.
-
-## 4. Premiere에서 첫 보정
+## 3. Premiere에서 첫 보정
 
 - 사용 가능한 화면 조작 도구로 직접 수행한다. 화면을 볼 수 없으면 사용자에게 바로 필요한 한 단계만 안내하고 응답으로 확인한다. 실제로 보지 못한 화면을 확인했다고 기록하지 않는다. 프리미어 언어 설정을 동의 없이 바꾸지 않는다.
 - 사용자가 지정한 정면 얼굴이 있는 3~5초 영상으로 새 테스트 프로젝트를 만든다. 원본은 보존한다. V1의 영상 한 개만 선택한다. 여러 클립의 원본 비교는 피한다.

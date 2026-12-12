@@ -1,23 +1,38 @@
 ﻿#requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('Check','Fetch','Inspect','Install','Verify')]
+    [ValidateSet('Detect','Check','Fetch','Inspect','Install','Verify')]
     [string]$Action = 'Check',
     [string]$Zip,
-    [string]$PremiereExe
+    [string]$PremiereExe,
+    [string]$Dmg
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+# PowerShell 7이 설치된 Mac에서도 같은 진입점을 지원한다.
+if ($env:OS -ne 'Windows_NT') {
+    if ([Environment]::OSVersion.Platform -eq 'Unix' -and (& uname -s) -eq 'Darwin') {
+        if ($Zip -or $PremiereExe) { throw 'Mac에서는 Windows용 ZIP과 EXE를 사용할 수 없습니다.' }
+        $macArgs = @($Action)
+        if ($Dmg) { $macArgs += $Dmg }
+        & /bin/zsh -f (Join-Path $PSScriptRoot 'macos/velour.zsh') @macArgs
+        if ($LASTEXITCODE -ne 0) { throw 'Mac 환경 확인 또는 설치가 중단되었습니다.' }
+        return
+    }
+    throw 'Linux와 WSL 대신 Premiere를 실행하는 로컬 컴퓨터에서 여세요.'
+}
+if ($Dmg) { throw 'Windows에서는 Mac용 DMG를 사용할 수 없습니다.' }
 . (Join-Path $PSScriptRoot 'Velour.Core.ps1')
-$manifest = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'checksums.json') -Encoding UTF8 | ConvertFrom-Json
-$cache = Join-Path $PSScriptRoot 'input'
-$asset = 'Velour-1.2.0-Windows-trial.zip'
-if (!$Zip) { $Zip = Join-Path $cache $asset }
-if ($env:OS -ne 'Windows_NT') { throw 'Windows에서 실행하세요. WSL에서는 Windows PowerShell을 여세요.' }
 $native = (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment').PROCESSOR_ARCHITECTURE
 if (!(Test-VelourX64 $native ([Environment]::Is64BitProcess))) {
     throw "이 시험판에는 Intel 또는 AMD x64 Windows와 64비트 PowerShell이 필요합니다. 감지한 CPU 환경은 $native 입니다."
 }
+Write-Host "OS=Windows CPU=$native"
+if ($Action -eq 'Detect') { return }
+$manifest = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'checksums.json') -Encoding UTF8 | ConvertFrom-Json
+$cache = Join-Path $PSScriptRoot 'input'
+$asset = 'Velour-1.2.0-Windows-trial.zip'
+if (!$Zip) { $Zip = Join-Path $cache $asset }
 $os = Get-CimInstance Win32_OperatingSystem
 if ([version]$os.Version -lt [version]'10.0' -or $os.ProductType -ne 1) {
     if ($Action -ne 'Check') { throw 'VELOUR_OS_UNSUPPORTED  배포본이 지정한 Windows 10 또는 11 PC에서 사용하세요.' }

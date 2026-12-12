@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Detect Windows x64 through Git Bash
+        shell: bash
+        run: sh setup.sh Detect | grep 'OS=Windows CPU=AMD64'
+      - name: Detect Windows x64 through native PowerShell
+        shell: powershell
+        run: .\Velour.ps1 -Action Detect
       - name: Windows PowerShell 5.1 with dummy files
         shell: powershell
         run: .\tests\Smoke.ps1
