@@ -19,6 +19,18 @@ foreach ($file in Get-ChildItem -LiteralPath $repo -Filter '*.ps1') {
 Assert-True (Test-VelourX64 AMD64 $true) 'Intel/AMD x64'
 Assert-True (!(Test-VelourX64 ARM64 $true)) 'ARM64 blocked'
 Assert-True (!(Test-VelourX64 AMD64 $false)) '32-bit shell blocked'
+$odd="C:\Users\o'neil\바탕 화면\Velour (1)\Velour.ps1"
+$elevated=Get-VelourElevatedCommand $odd 'D:\다운로드\trial.zip' '' 'C:\Temp\v.log'
+$tokens=$null; $issues=$null
+$ast=[Management.Automation.Language.Parser]::ParseInput($elevated,[ref]$tokens,[ref]$issues)
+Assert-True ($issues.Count -eq 0) 'elevated command parses'
+$scriptArg=$ast.FindAll({ param($n) $n -is [Management.Automation.Language.StringConstantExpressionAst] -and $n.Value -eq $odd }, $true)
+Assert-True (@($scriptArg).Count -eq 1) 'elevated command keeps quoted Korean path'
+Assert-True ($elevated -notmatch 'PremiereExe') 'no empty PremiereExe argument'
+$stars='**********************'
+$body=@(Get-VelourTranscriptBody @($stars,'시작 시간: 1','사용자 이름: x',$stars,'OS=Windows','설치 완료',$stars,'종료 시간: 2',$stars))
+Assert-True ($body.Count -eq 2 -and $body[0] -eq 'OS=Windows' -and $body[1] -eq '설치 완료') 'transcript header removed'
+Assert-True (@(Get-VelourTranscriptBody @('그대로')).Count -eq 1) 'plain log kept'
 $manifest=Get-Content (Join-Path $repo 'checksums.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $root=Join-Path ([IO.Path]::GetTempPath()) ('Velour-test-' + [guid]::NewGuid().ToString('N'))
 try {

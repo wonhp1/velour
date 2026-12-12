@@ -21,6 +21,16 @@ Windows ARM은 이 시험판에서 지원하지 않습니다. 두 원본 모두 
 - 정면 얼굴이 보이는 짧은 영상을 준비하세요. Adobe 로그인과 관리자 승인은 직접 하세요.
 - Claude의 화면 조작 권한이 없으면 화면에서 확인할 항목을 안내받을 수 있습니다.
 
+## Windows에서 직접 설치
+
+Claude 없이 설치하려면 Premiere를 저장하고 닫은 뒤, 이 저장소 폴더에서 PowerShell을 열고 아래 한 줄을 실행하세요. 원본 ZIP 다운로드, SHA-256 검사, 관리자 승인 창, 파일 복사와 검증까지 한 번에 진행됩니다. UAC 창이 뜨면 **예**를 누르세요.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Velour.ps1 -Action Install
+```
+
+`-ExecutionPolicy Bypass`는 이 실행에만 적용되며 PC의 실행 정책을 바꾸지 않습니다. 끝나면 `powershell -NoProfile -ExecutionPolicy Bypass -File .\Velour.ps1 -Action Verify`로 확인할 수 있습니다.
+
 ## 설치 범위
 
 Claude는 [첫 단계](CLAUDE.md)에서 운영체제와 CPU를 확인합니다. [맥용 절차](docs/mac.md) 또는 [윈도우용 절차](docs/windows.md)에 따라 해당 파일만 받고 원본과 내부 파일의 SHA-256을 대조합니다. 기존 설치가 일치하면 다시 설치하지 않습니다. 다른 파일이 있으면 덮어쓰지 않습니다.

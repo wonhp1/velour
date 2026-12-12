@@ -68,7 +68,8 @@ foreach ($part in $targets.Keys) {
     if ($state -eq 'conflict') { $conflict = $true }
 }
 $dev = @(9..14 | Where-Object {
-    (Get-ItemPropertyValue -LiteralPath "HKCU:\Software\Adobe\CSXS.$_" -Name PlayerDebugMode -ErrorAction SilentlyContinue) -eq '1'
+    $p = Get-ItemProperty -LiteralPath "HKCU:\Software\Adobe\CSXS.$_" -ErrorAction SilentlyContinue
+    $p -and $p.PSObject.Properties['PlayerDebugMode'] -and $p.PlayerDebugMode -eq '1'
 })
 if ($dev.Count) { Write-Host "기존 패널 개발 설정이 켜진 CSXS 버전 $($dev -join ', ')" }
 else { Write-Warning '서명 없는 패널이 안 보일 수 있습니다. Premiere의 창 > 효과에서 Velour를 검색할 수 있습니다.' }
@@ -97,7 +98,21 @@ if ($Action -eq 'Install') {
     if ($matched -eq 2) { Write-Host '같은 버전이 이미 있습니다. 다시 설치하지 않습니다.'; return }
     if ($running.Count) { throw '열려 있는 Adobe 영상 앱을 종료한 뒤 다시 시도하세요.' }
     $user = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
-    if (!$user.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Install 단계에서만 관리자 승인이 필요합니다.' }
+    if (!$user.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        # 승인 창을 띄우기 전에 원본을 받아 검증하고, 관리자 창의 출력은 로그로 받아 이 창에 보여 준다.
+        if (!(Test-Path -LiteralPath $Zip)) {
+            if ($PSBoundParameters.ContainsKey('Zip')) { throw '직접 지정한 파일이 없습니다.' }
+            Write-Host '공개 릴리스에서 원본 ZIP을 받습니다.'
+            Save-VelourTrial $Zip $manifest
+        }
+        Assert-VelourZip $Zip $manifest
+        $installArgs = @{ Script = $PSCommandPath; Zip = (Resolve-Path -LiteralPath $Zip).Path }
+        if ($PremiereExe) { $installArgs.PremiereExe = (Resolve-Path -LiteralPath $PremiereExe).Path }
+        Write-Host '관리자 승인 창(UAC)이 열립니다. 직접 [예]를 눌러 주세요.'
+        Invoke-VelourElevatedInstall @installArgs
+        Write-Host '설치를 마쳤습니다. 일반 권한에서 -Action Verify로 확인하세요.'
+        return
+    }
 }
 Assert-VelourZip $Zip $manifest
 $tempDir = Join-Path ([IO.Path]::GetTempPath()) ('Velour-' + [guid]::NewGuid().ToString('N'))

@@ -14,7 +14,7 @@
 - 결과가 `OS=macOS CPU=arm64` 또는 `OS=macOS CPU=x86_64`이면 [Mac 순서](docs/mac.md)만 읽고 진행한다. Mac의 PowerShell에서도 운영체제가 Mac이면 Mac 순서를 따른다.
 - `OS=Windows CPU=AMD64`이면 [Windows 순서](docs/windows.md)만 읽고 로컬 64비트 PowerShell에서 진행한다. Intel x64도 AMD64로 나온다.
 - Windows ARM, Linux와 원격 실행 환경에는 설치하지 않는다. WSL이면 Windows 호스트의 로컬 PowerShell에서 다시 감지한다. Mac에서 Parallels가 실행 중이어도 사용자 지시 없이 다른 컴퓨터나 가상 머신으로 넘어가지 않는다.
-- 감지 스크립트 실행이 정책으로 차단되면 읽기 전용 OS 정보로 확인하고 원인을 알린다. 권한 정책을 우회하지 않는다. 지원 대상이 확인되기 전에는 원본을 다운로드하지 않는다.
+- Windows의 기본 실행 정책(Restricted)으로 `.\Velour.ps1`이 막히면 영구 설정을 바꾸지 않고 사용자에게 알린 뒤 그 실행 한 번에만 적용되는 `powershell -NoProfile -ExecutionPolicy Bypass -File .\Velour.ps1 -Action Detect`를 사용한다. `Get-ExecutionPolicy -List`에서 MachinePolicy 또는 UserPolicy가 지정되어 있으면 조직 정책이므로 우회하지 않고 읽기 전용 OS 정보로 확인한 뒤 원인을 알린다. 지원 대상이 확인되기 전에는 원본을 다운로드하지 않는다.
 
 ## 2. 감지한 운영체제만 준비
 
