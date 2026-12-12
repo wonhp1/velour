@@ -27,3 +27,12 @@ jobs:
             if ($_.Exception.Message -notlike '*환경 확인*') { throw }
             Write-Output 'Premiere missing - correctly stopped before writing files'
           }
+      - name: Stop before installing on Windows Server
+        shell: powershell
+        run: |
+          if ((Get-CimInstance Win32_OperatingSystem).ProductType -eq 1) { return }
+          try { .\Velour.ps1 -Action Install; throw 'Unexpected success' }
+          catch {
+            if ($_.Exception.Message -notlike '*Windows 10*11 PC*') { throw }
+            Write-Output 'Server installation correctly rejected'
+          }
