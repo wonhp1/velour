@@ -8,7 +8,7 @@ https://github.com/wonhp1/velour-windows 내려받고 CLAUDE.md를 읽어줘. �
 
 이미 이 저장소를 Claude Code로 열었다면 **“벨루어 설치하고 테스트해줘”** 라고 하세요. 기존 주소를 유지해 저장소 이름에 windows가 들어갑니다. Mac도 이 주소를 사용합니다.
 
-| Claude가 감지한 환경 | 자동 선택하는 원본 | 한 장 안내서 |
+| Claude가 감지한 환경 | 자동 선택하는 원본 | PDF 안내서 |
 |---|---|---|
 | macOS 12 이상 · Apple Silicon 또는 Intel | [Mac DMG](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0-mac/Velour_1.2.0.dmg) | [맥용 PDF](docs/Velour-Mac-KO.pdf) |
 | Windows 10·11 · Intel 또는 AMD x64 | [Windows 시험판 ZIP](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip) | [윈도우용 PDF](docs/Velour-Windows-KO.pdf) |
