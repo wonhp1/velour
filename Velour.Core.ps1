@@ -114,3 +114,19 @@ function Install-VelourFiles([string]$Source, [System.Collections.IDictionary]$T
         }
     }
 }
+
+function Save-VelourTrial([string]$Zip, $Manifest) {
+    $url = 'https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip'
+    $dir = [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($Zip))
+    Assert-VelourPath $dir
+    [void][IO.Directory]::CreateDirectory($dir)
+    $temp = Join-Path $dir ('download-' + [guid]::NewGuid().ToString('N') + '.zip')
+    try {
+        $ProgressPreference = 'SilentlyContinue'
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $temp -TimeoutSec 180 -ErrorAction Stop
+        Assert-VelourZip $temp $Manifest
+        [IO.File]::Move($temp,$Zip)
+    } finally {
+        if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
+    }
+}

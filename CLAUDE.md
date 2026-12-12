@@ -13,8 +13,8 @@
 ## 2. 원본 ZIP 확보
 
 - 먼저 이 폴더 아래 input과 사용자의 다운로드 폴더에서 Velour 1.2.0 Windows ZIP만 확인한다. 가지고 있는 ZIP은 아래 명령에 `-Zip '절대 경로'`를 추가해 사용한다. 다른 출처에서 파일을 검색하지 않는다.
-- 없으면 `.\Velour.ps1 -Action Fetch`로 GitHub CLI의 현재 계정을 사용해 비공개 원본을 받는다. release 저장소는 `wonhp1/velour-windows-assets`, 태그는 `v1.2.0`이다. 원본 SHA-256은 `b2e8905e74cdd7f1e23a95011c93c70d6f79687ba3b70e59b239cc6e00eb1834`이다.
-- GitHub CLI가 없거나 인증이 안 된 경우 https://github.com/wonhp1/velour-windows-assets/releases/tag/v1.2.0 을 브라우저에서 열어 사용자가 권한 있는 계정으로 로그인하고 ZIP을 받을 수 있게 한다. 파일을 찾으면 직접 이어서 처리한다. 404면 계정이나 원본 접근 권한을 확인한다. 토큰을 요청하거나 출력하지 않는다.
+- 없으면 `.\Velour.ps1 -Action Fetch`로 공개 릴리스에서 원본을 받는다. GitHub 로그인이나 GitHub CLI 설치는 필요 없다. 원본 SHA-256은 `b2e8905e74cdd7f1e23a95011c93c70d6f79687ba3b70e59b239cc6e00eb1834`이다.
+- 자동 다운로드가 실패하면 [같은 공개 ZIP](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip)을 사용한다. GitHub에서 제공하는 소스 코드 압축 파일과 구분한다. 로그인이나 토큰은 요청하지 않는다. 내려받은 ZIP은 반드시 아래 절차로 검증한다.
 - `.\Velour.ps1 -Action Inspect`로 ZIP과 내부 파일 11개를 검증한다. 해시가 다르면 중단하고 체크섬을 바꾸지 않는다. 원본 Install_Velour.bat은 이전 버전과 AI Retouch를 제거하고 여러 버전의 서명 없는 패널 허용 설정을 켜므로 실행하지 않는다.
 
 ## 3. 사용자 승인 후 파일 설치

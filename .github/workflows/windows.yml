@@ -36,3 +36,18 @@ jobs:
             if ($_.Exception.Message -notlike 'VELOUR_OS_UNSUPPORTED*') { throw }
             Write-Output 'Server installation correctly rejected'
           }
+      - name: Verify public ZIP and 11 payload files without executing them
+        if: github.event_name == 'workflow_dispatch'
+        shell: powershell
+        run: |
+          . .\Velour.Core.ps1
+          $m = Get-Content -Raw -Encoding UTF8 -LiteralPath .\checksums.json | ConvertFrom-Json
+          $temp = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString('N'))
+          $zip = Join-Path $temp 'trial.zip'
+          try {
+            Save-VelourTrial $zip $m
+            $null = Expand-VelourPackage $zip (Join-Path $temp 'inspection') $m
+            Write-Host 'Public ZIP SHA-256 and 11 payload hashes verified'
+          } finally {
+            if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
+          }

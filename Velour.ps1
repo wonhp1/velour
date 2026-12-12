@@ -71,18 +71,7 @@ if ($Action -eq 'Verify') {
 if ($Action -eq 'Fetch') {
     if (!(Test-Path -LiteralPath $Zip)) {
         if ($PSBoundParameters.ContainsKey('Zip')) { throw '직접 지정한 파일이 없습니다.' }
-        Assert-VelourPath $cache
-        [void][IO.Directory]::CreateDirectory($cache)
-        $temp = Join-Path $cache ("download-" + [guid]::NewGuid().ToString('N') + '.zip')
-        try {
-            if (!(Get-Command gh.exe -ErrorAction SilentlyContinue)) { throw 'GitHub CLI가 없습니다. 안내서의 브라우저 다운로드를 사용하세요.' }
-            & gh.exe release download 'v1.2.0' --repo 'wonhp1/velour-windows-assets' --pattern $asset --output $temp
-            if ($LASTEXITCODE -ne 0) { throw 'GitHub 계정의 원본 접근 권한을 확인하세요. 토큰을 대화창에 보내지 마세요.' }
-            Assert-VelourZip $temp $manifest
-            [IO.File]::Move($temp,$Zip)
-        } finally {
-            if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
-        }
+        Save-VelourTrial $Zip $manifest
     }
     Assert-VelourZip $Zip $manifest
     Write-Host 'ZIP SHA-256 일치. 설치는 아직 실행하지 않았습니다.'
