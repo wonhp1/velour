@@ -1,0 +1,27 @@
+/* windows-guide.html의 공통 서식에 맥 화면과 통합 목차를 추가한다. */
+/* macOS에서 PDF를 복사할 때 공백도 일반 문자로 읽히도록 라틴 글꼴을 먼저 지정한다. */
+body { font-family: "Malgun Gothic", Arial, "Apple SD Gothic Neo", sans-serif; }
+.mac { --accent: #1b53ac; --tint: #ebf3ff; --rule: #ccdbed; }
+.mac .manual code { font-family: Menlo, Consolas, monospace; font-size: 10.4pt; }
+.mac .pair, .choices { display: flex; gap: 16pt; }
+.mac .shot { width: 286pt; }
+.mac .crop { overflow: hidden; border-radius: 8pt; }
+.mac .shot .crop { height: 190pt; }
+.mac .add img { margin-top: -239pt; }
+.mac .sliders img { margin-top: -77pt; }
+.mac .markers li::before { background: #ffb020; color: #112c37; }
+.mac .preview { flex: none; width: 271pt; height: 131pt; }
+.mac .preview img { width: 100%; margin-top: -81pt; }
+.mac.p3 .anno { margin: 14pt auto 12pt; width: 504pt; }
+.mac .anno .crop { height: 221pt; }
+.mac.p3 .anno img { width: 100%; margin-top: -155pt; }
+.mac .legend { margin-bottom: 6pt; }
+.start .step { margin-top: 16pt; }
+.start .text { margin-top: 8pt; line-height: 1.6; }
+.choices { margin-top: 13pt; }
+.choices a { flex: 1; padding: 13pt 16pt; background: var(--tint); border-radius: 10pt; }
+.choices b { font-size: 18pt; color: var(--accent); }
+.choices small { font-size: 11pt; }
+.choices span { display: block; margin-top: 6pt; font-size: 12pt; line-height: 1.55; }
+.choices strong { display: block; margin-top: 9pt; color: var(--accent); font-size: 12pt; }
+.home { color: var(--accent); font-weight: 700; }
