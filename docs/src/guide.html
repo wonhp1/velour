@@ -1,0 +1,145 @@
+<section id="start">
+  <header><div>Velour <span>1.2</span></div><strong>{{edition}}　 /　 처음 시작하기</strong></header>
+  <h1>보정할 영상을 준비하세요</h1>
+  <div class="install">
+    <div><b>처음 한 번만</b>　Claude 앱의 <b>코드 모드 〈/〉</b>에서 로컬 폴더를 고르고 아래 두 줄을 보내세요.</div>
+    <p>https://github.com/wonhp1/velour-windows 내려받고 CLAUDE.md를 읽어줘.<br>내 컴퓨터에 맞게 벨루어를 설치하고 설정해 줘.</p>
+  </div>
+  <h2><i>1</i>Premiere를 다시 열고 영상을 가져오세요</h2>
+  <p>첫 화면에서 <b>새 프로젝트</b>를 누르고 이름을 입력하세요. 기존 프로젝트를 열어도 됩니다. 편집 화면 위쪽에서 <b>파일 → 가져오기</b>를 누르세요.</p>
+  <div class="import row">
+    <div class="mock">
+      <div class="bar">{{app}}<em>파일</em>편집　 클립　 시퀀스</div>
+      <div class="drop"><div>새로 만들기 <span>›</span></div><div>프로젝트 열기…</div><div class="dots">···</div><div class="highlight">가져오기… <small>{{key}} + I</small></div></div>
+    </div>
+    <div class="desc"><b>얼굴이 잘 보이는 영상을 선택</b>
+      <p>파일 창에서 영상을 고르고 <b>{{import}}</b>를 누르세요. 아래 ‘프로젝트’ 패널에 파일이 나타납니다.</p>
+      <span>단축키　<kbd>{{key}}</kbd> + <kbd>I</kbd></span>
+    </div>
+  </div>
+  <h2><i>2</i>영상을 타임라인으로 끌고 한 번 클릭하세요</h2>
+  <p>왼쪽 <b>프로젝트</b>에서 영상 파일을 잡고 오른쪽 <b>타임라인</b>에 놓으세요. 아래처럼 영상과 소리가 나뉘어 보이면 <b>V1의 영상 클립</b> 한 개만 클릭하세요.</p>
+  <div class="captions"><b>프로젝트</b><b>타임라인</b><span>{{platform_note}} · 영상 썸네일 생략</span></div>
+  <div class="timeline">
+    <div class="source shot"><img src="project-mac.png" alt="프로젝트 패널의 Sample.mp4 영상">
+      <div class="play">▶</div><div class="ring" style="left:6%;top:34%;width:41%;height:53%"></div>
+    </div>
+    <div class="target shot"><img src="clip-mac.png" alt="V1 영상과 A1 오디오 중 위쪽의 영상 클립 선택">
+      <div class="ring" style="left:41%;top:45%;width:52.5%;height:27%"></div>
+    </div>
+    <svg class="line" viewBox="0 0 584 140" aria-hidden="true">
+      <path d="M91 79 C176 13 305 8 481 81"/><polygon points="479,68 499,88 470,87"/>
+    </svg>
+  </div>
+  <div class="caption">영상 파일을 잡고 끌기 <span><b>V1</b>　영상　　 <b>A1</b>　소리</span></div>
+  <nav><a href="#panel">패널로 보정하기　→　2쪽</a><a href="#effects">패널이 없을 때　→　3쪽</a></nav>
+  <footer><span>메뉴 그림은 필요한 항목만 표시했습니다. {{shortcut}}</span><strong>01　/　04</strong></footer>
+</section>
+
+<section id="panel">
+  <header><div>Velour <span>1.2</span></div><strong>{{edition}}　 /　 패널로 보정하기</strong></header>
+  <h1>‘창’ 메뉴에서 Velour를 여세요</h1>
+  <p>보정 패널은 자동으로 열리지 않을 수 있습니다. 타임라인에서 영상 클립을 한 개만 선택하세요.</p>
+  <div class="route row">
+    <div class="mock">
+      <div class="bar">그래픽 및 타이틀　 보기 <em>창</em> 도움말</div>
+      <div class="drop"><div>모드 <span>›</span></div><div>작업 영역 <span>›</span></div><div>Exchange에서 확장 프로그램 찾기…</div><div class="highlight">확장명 <span>›</span></div><div>UXP 플러그인 <span>›</span></div></div>
+      <div class="drop sub"><div class="dots">···</div><div class="highlight">Velour</div><div class="dots">···</div></div>
+      <i class="pin" style="left:171pt;top:5pt">1</i><i class="pin" style="left:9pt;top:105pt">2</i><i class="pin" style="left:229pt;top:114pt">3</i>
+    </div>
+    <ol>
+      <li><i>1</i><div>{{menu}}에서 <b>창</b>을 클릭합니다.</div></li>
+      <li><i>2</i><div><b>확장명</b>에 마우스를 올려 옆 메뉴를 엽니다.</div></li>
+      <li><i>3</i><div><b>Velour</b>를 클릭하면 패널이 열립니다.</div></li>
+    </ol>
+  </div>
+  <a class="callout" href="#effects"><b>확장명이나 Velour가 없나요?</b>　3쪽의 ‘효과’ 방법으로 바로 이동하세요.　→</a>
+  <h2>파란색 ‘Velour 넣기’를 한 번만 누르세요</h2>
+  <div class="add row">
+    <div class="shot disabled"><img src="clip-needed.jpg" alt="선택한 클립이 없을 때 회색 Velour 넣기 버튼"></div>
+    <div class="arrow">→</div>
+    <div class="shot enabled"><img src="add-effect-mac.jpg" alt="클립을 고른 뒤 누르는 파란 Velour 넣기 버튼">
+      <div class="ring" style="left:9%;top:68%;width:82%;height:24%"></div>
+    </div>
+  </div>
+  <div class="compare-labels"><span><b>회색</b>　V1의 영상 클립을 다시 클릭</span><span><b>파란색</b>　한 번 눌러 효과 적용</span></div>
+  <div class="skin row">
+    <div class="shot"><img src="skin-mac.jpg" alt="피부 탭을 열고 피부 매끄럽게 40으로 조절">
+      <div class="ring" style="left:22%;top:3%;width:14%;height:21%"></div>
+      <div class="ring" style="left:5%;top:61%;width:90%;height:37%"></div>
+      <i class="pin" style="left:25.5%;top:26%">1</i><i class="pin" style="left:1%;top:53%">2</i>
+    </div>
+    <div class="desc"><h3>피부 보정 강도 조절하기</h3>
+      <ol><li><i>1</i><div>패널 상단의 <b>피부</b>를 누릅니다.</div></li>
+      <li><i>2</i><div><b>피부 매끄럽게</b>의 흰 점을 좌우로 끌어 보세요. 40부터 시작해 영상에 맞게 조절하세요.</div></li></ol>
+      <a href="#finish">적용했으면 4쪽으로　→</a>
+    </div>
+  </div>
+  <footer><span>메뉴 위치 예시　 /　 {{panel_note}}</span><strong>02　/　04</strong></footer>
+</section>
+
+<section id="effects">
+  <header><div>Velour <span>1.2</span></div><strong>{{edition}}　 /　 패널이 없을 때</strong></header>
+  <h1>‘효과’에서 직접 넣을 수 있어요</h1>
+  <a class="callout" href="#finish"><b>2쪽에서 이미 넣었다면</b>　중복으로 넣지 말고 4쪽으로 이동하세요.　→</a>
+  <h2><i>1</i>상단 ‘창’ 메뉴에서 ‘효과’를 클릭하세요</h2>
+  <div class="native-route row">
+    <div class="mock"><div class="bar">보기 <em>창</em> 도움말</div>
+      <div class="drop"><div class="dots">···</div><div class="highlight">효과 <small>Shift + 7</small></div><div>효과 컨트롤 <small>Shift + 5</small></div></div>
+    </div>
+    <div class="desc"><b>‘효과’와 ‘효과 컨트롤’은 달라요.</b>
+      <p><b>효과</b>에서 Velour를 찾아 영상에 넣고, <b>효과 컨트롤</b>에서 넣은 효과의 강도를 조절합니다.</p>
+    </div>
+  </div>
+  {{effects}}
+  <footer><span>{{native_note}} Premiere Pro 2027 실제 효과 화면　 /　 상단 메뉴는 위치 예시</span><strong>03　/　04</strong></footer>
+</section>
+
+<section id="finish">
+  <header><div>Velour <span>1.2</span></div><strong>{{edition}}　 /　 확인과 저장</strong></header>
+  <h1>얼굴 인식을 확인하고 저장하세요</h1>
+  <h2><i>1</i>‘인식 영역 보기’를 잠깐 켰다가 끄세요</h2>
+  <p>얼굴이 큰 장면에서 멈추세요. 패널의 <b>빠른 보정</b>에서 아래 스위치를 켜거나, 3쪽의 <b>효과 컨트롤</b>에서 같은 이름의 체크 상자를 누르세요.</p>
+  <div class="check row">
+    <div class="toggles">
+      <div class="shot on"><img src="mask-on-mac.jpg" alt="인식 영역 보기가 켜져 스위치가 파란 상태"></div>
+      <div class="shot off"><img src="quick-mac.jpg" alt="내보낼 때는 회색으로 꺼진 상태"></div>
+    </div>
+    <div class="check-labels">
+      <p><b>켬</b>　얼굴에 색이 맞게 덮이면 인식된 상태입니다.</p>
+      <div class="legend"><span>피부</span><span>눈</span><span>입술</span></div>
+      <p><b>끔</b>　색과 점이 사라졌는지 꼭 확인하세요.</p>
+    </div>
+  </div>
+  <h2><i>2</i>같은 장면에서 보정 전후를 비교하세요</h2>
+  <div class="compare row">
+    <div class="shot"><img src="quick-mac.jpg" alt="빠른 보정 탭과 패널의 원본 비교 버튼">
+      <div class="ring" style="left:73%;top:9%;width:24%;height:37%"></div>
+      <div class="ring" style="left:3%;top:56%;width:21%;height:36%"></div>
+    </div>
+    <p><b>패널</b>의 ‘원본 비교’를 누르고 있으면 원본이 보이고 손을 떼면 보정 결과로 돌아옵니다.<br><b>효과 컨트롤</b>에서는 Velour 왼쪽의 <b>fx</b>를 눌러 비교한 뒤 효과를 다시 켜세요.</p>
+  </div>
+  <h2><i>3</i>새 이름으로 영상 파일을 내보내세요</h2>
+  <div class="export-tab row">
+    <div class="shot"><img src="export-tab.jpg" alt="편집 화면 맨 위의 내보내기 탭"><div class="ring" style="left:68%;top:7%;width:20%;height:85%"></div></div>
+    <p><kbd>{{key}}</kbd> + <kbd>S</kbd>로 프로젝트를 저장하세요. 타임라인을 클릭하고 위의 <b>내보내기</b> 탭을 누르세요. ({{key}} + M)</p>
+  </div>
+  <div class="export row">
+    <div class="shot"><img src="export-options.jpg" alt="내보내기 설정의 파일 이름, 위치, H.264 포맷과 비디오, 오디오">
+      <div class="ring" style="left:25%;top:14.5%;width:64%;height:12%"></div>
+      <div class="ring" style="left:25%;top:30%;width:47%;height:8%"></div>
+      <div class="ring" style="left:25%;top:56%;width:64%;height:12%"></div>
+    </div>
+    <div class="desc">
+      <p><b>파일 이름</b>　원본과 다른 이름을 입력하세요.</p>
+      <p><b>위치</b>　파란 글자를 눌러 저장할 폴더를 고르세요.</p>
+      <p><b>포맷</b>　H.264를 선택하세요.</p>
+      <p><b>오른쪽 아래</b>의 파란 버튼을 누르세요.</p>
+      <div class="shot"><img src="export-button.jpg" alt="맨 오른쪽 파란 내보내기 버튼">
+        <div class="ring" style="left:68%;top:7%;width:30%;height:84%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><b>마지막 확인</b>　저장한 영상을 열어 얼굴에 색이 남지 않았는지, 소리가 잘 들리는지 확인하세요.</div>
+  <footer><span>{{platform_note}}　 /　 저장 위치와 파일 이름은 예시입니다.</span><strong>04　/　04</strong></footer>
+</section>

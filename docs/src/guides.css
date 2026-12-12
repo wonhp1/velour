@@ -1,27 +1,123 @@
-/* windows-guide.html의 공통 서식에 맥 화면과 통합 목차를 추가한다. */
-/* macOS에서 PDF를 복사할 때 공백도 일반 문자로 읽히도록 라틴 글꼴을 먼저 지정한다. */
-body { font-family: "Malgun Gothic", Arial, "Apple SD Gothic Neo", sans-serif; }
-.mac { --accent: #1b53ac; --tint: #ebf3ff; --rule: #ccdbed; }
-.mac .manual code { font-family: Menlo, Consolas, monospace; font-size: 10.4pt; }
-.mac .pair, .choices { display: flex; gap: 16pt; }
-.mac .shot { width: 286pt; }
-.mac .crop { overflow: hidden; border-radius: 8pt; }
-.mac .shot .crop { height: 190pt; }
-.mac .add img { margin-top: -239pt; }
-.mac .sliders img { margin-top: -77pt; }
-.mac .markers li::before { background: #ffb020; color: #112c37; }
-.mac .preview { flex: none; width: 271pt; height: 131pt; }
-.mac .preview img { width: 100%; margin-top: -81pt; }
-.mac.p3 .anno { margin: 14pt auto 12pt; width: 504pt; }
-.mac .anno .crop { height: 221pt; }
-.mac.p3 .anno img { width: 100%; margin-top: -155pt; }
-.mac .legend { margin-bottom: 6pt; }
-.start .step { margin-top: 16pt; }
-.start .text { margin-top: 8pt; line-height: 1.6; }
-.choices { margin-top: 13pt; }
-.choices a { flex: 1; padding: 13pt 16pt; background: var(--tint); border-radius: 10pt; }
-.choices b { font-size: 18pt; color: var(--accent); }
-.choices small { font-size: 11pt; }
-.choices span { display: block; margin-top: 6pt; font-size: 12pt; line-height: 1.55; }
-.choices strong { display: block; margin-top: 9pt; color: var(--accent); font-size: 12pt; }
-.home { color: var(--accent); font-weight: 700; }
+@page { size: 660pt 884pt; margin: 0 }
+* { box-sizing: border-box; padding: 0; margin: 0 }
+body {
+  --title: #142c39; --body: #324e5e; --rule: #d6e1e8;
+  --ink: #1653ad; --pale: #ebf3ff; --marker: #ffbc33;
+  font: 13pt/1.55 "Malgun Gothic", Arial, "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.windows { --ink: #036655; --pale: #e6f6f1 }
+section { position: relative; width: 660pt; height: 884pt; padding: 24pt 38pt 0; break-after: page; overflow: hidden }
+section:last-child { break-after: auto }
+header, footer, nav, .row, .captions, .caption, .compare-labels { display: flex; align-items: center; justify-content: space-between }
+header { color: var(--ink); border-bottom: 1pt solid var(--rule); padding-bottom: 9pt; font-size: 12pt }
+header div { font-size: 21pt; line-height: 1; font-weight: 800; letter-spacing: -.7pt }
+header div span { font-size: 11pt; letter-spacing: .3pt }
+footer { position: absolute; left: 38pt; right: 38pt; bottom: 23pt; padding-top: 9pt; border-top: 1pt solid var(--rule); font-size: 10.5pt; color: #48616f }
+footer strong, a { color: var(--ink); font-weight: 700; text-decoration: none }
+h1,h2,h3,b { color: var(--title); font-weight: 700 }
+h1 { font-size: 29pt; line-height: 1.2; letter-spacing: -.6pt; margin: 15pt 0 10pt }
+h2 { font-size: 18pt; line-height: 1.25; margin: 17pt 0 8pt; letter-spacing: -.25pt; display: flex; align-items: center; gap: 10pt }
+h3 { font-size: 16.5pt; line-height: 1.3; margin-bottom: 10pt }
+h2 i, .pin, li i { display: grid; place-items: center; width: 24pt; height: 24pt; color: white; background: var(--ink); font-size: 13pt; border-radius: 7pt; font-style: normal; line-height: 1; flex-shrink: 0 }
+.pin, li i { width: 18pt; height: 18pt; border-radius: 50%; font-weight: 700; color: #18262e; background: var(--marker); font-size: 11pt }
+.pin { position: absolute; box-shadow: 0 0 0 1.5pt #141c27; z-index: 2 }
+ol { list-style: none }
+li { display: flex; gap: 9pt; margin: 10pt 0; font-size: 12.5pt; line-height: 1.5 }
+kbd { font: bold 10pt Arial,sans-serif; background: #f4f7fa; border: 1pt solid var(--rule); border-radius: 4pt; padding: 1.3pt 4pt; color: var(--title) }
+.desc { font-size: 12.5pt; line-height: 1.55 }
+.desc p { margin: 6pt 0 }
+.desc span { font-size: 11pt }
+.row { gap: 16pt }
+.shot { position: relative; overflow: hidden; border-radius: 8pt; flex: none }
+.shot img { display: block; width: 100% }
+.ring { position: absolute; border: 2.4pt solid var(--marker); border-radius: 5pt; box-shadow: 0 0 0 .9pt #232120 }
+.line { width: 100%; position: absolute; inset: 0; overflow: visible; filter: drop-shadow(0 1pt 1pt #0c1e2f) }
+.line path { stroke: var(--marker); stroke-width: 3.5; fill: none; stroke-linecap: round }
+.line polygon { fill: var(--marker) }
+.route .sub .dots { text-align: center }
+.callout { display: block; background: var(--pale); font-size: 12pt; padding: 9pt 12pt; border-radius: 7pt; font-weight: 500; margin: 11pt 0; color: var(--title) }
+.callout b { color: var(--ink) }
+.mock { border-radius: 8pt; position: relative; background: #e9eef2; align-self: center; flex: none; font-size: 11.5pt; overflow: hidden; line-height: 1.2 }
+.bar { background: #252931; color: #fafafa; display: flex; align-items: center; height: 28pt; padding: 0 12pt; gap: 9pt; white-space: nowrap }
+.bar b { color: white }
+.bar em { font-style: normal; border-radius: 4pt; padding: 3pt 9pt; color: #172737; background: var(--marker); font-weight: 700 }
+.drop { position: absolute; top: 30pt; background: #373b43; color: #fcfcfc; padding: 4pt; border-radius: 5pt; box-shadow: 0 2pt 4pt #132c3d24 }
+.drop div { height: 22pt; padding: 0 7pt; display: flex; align-items: center; justify-content: space-between; border-radius: 3pt }
+.drop .highlight { color: #152536; background: var(--marker); font-weight: bold }
+.drop small { font-size: 10pt }
+.drop span { font-size: 17pt; line-height: 1 }
+.drop .dots { color: #b9c7d1; height: 12pt }
+.install { margin: 12pt 0 19pt; padding: 12pt 15pt; background: var(--pale); border-radius: 10pt; font-size: 12pt }
+.install b { color: var(--ink) }
+.install p { margin-top: 7pt; color: var(--title); font-size: 13.3pt; font-weight: 700; line-height: 1.62 }
+.import { margin: 12pt 0 19pt }
+.import .mock { width: 298pt; height: 128pt }
+.import .drop { left: 76pt; width: 164pt }
+.windows .import .drop { left: 11pt }
+.captions { margin: 10pt 0 5pt; font-size: 11.5pt }
+.captions b:first-child { width: 235pt }
+.captions span { margin-left: auto; font-size: 10pt }
+.timeline { height: 140pt; position: relative; display: flex; justify-content: space-between; align-items: center }
+.source { width: 221pt }
+.play { position: absolute; top: 45%; left: 21%; font-size: 17pt; font-weight: 700; color: white }
+.target { width: 349pt }
+.caption { font-size: 11pt; padding-top: 5pt; color: var(--ink); font-weight: 600 }
+.caption span { color: var(--body); font-weight: 400 }
+nav { gap: 14pt; margin-top: 17pt }
+nav a { flex: 1; font-size: 13.5pt; padding: 11pt 0; border-radius: 8pt; text-align: center; color: white; background: var(--ink) }
+nav a + a { background: var(--pale); color: var(--ink) }
+.route { margin: 10pt 0 }
+.route .mock { width: 337pt; height: 165pt }
+.route .bar { padding-left: 15pt; gap: 14pt }
+.route .bar em { margin: 0 13pt 0 3pt }
+.route .drop { width: 201pt; left: 32pt; font-size: 10.5pt }
+.route .drop div { height: 23pt }
+.route .sub { top: 90pt; width: 91pt; left: 235pt; font-size: 12pt }
+.route .sub div { height: 19pt }
+.route .sub .highlight { padding-left: 17pt }
+.route li { margin: 12pt 0 }
+.add { justify-content: center; gap: 21pt; margin-top: 10pt }
+.add .shot { width: 246pt; height: 190pt }
+.enabled img { margin-top: -186pt }
+.add .arrow { font-size: 25pt; color: var(--ink); font-weight: bold }
+.compare-labels { font-size: 11.5pt; margin: 6pt 0 13pt; text-align: center }
+.compare-labels span { width: 49% }
+.compare-labels b { color: var(--ink) }
+.skin { gap: 20pt }
+.skin .shot { width: 270pt; height: 148pt }
+.skin img { margin-top: -72pt }
+.skin .desc a { display: inline-block; background: var(--pale); padding: 6pt 12pt; border-radius: 6pt }
+.native-route .mock { width: 246pt; height: 104pt }
+.native-route .drop { left: 42pt; width: 168pt }
+.native-route { margin-top: 10pt }
+.mac-search, .win-search { position: relative; margin: 9pt 0 5pt }
+.mac-search .shot:first-child { width: 265pt }
+.mac-search .shot:nth-child(2) { width: 302pt }
+.fine { font-size: 12pt; margin-top: 7pt }
+.native-control { width: 504pt; height: 199pt; margin: 9pt auto 8pt }
+.mac .native-control img { margin-top: -155pt }
+.windows .native-control { width: 432pt; height: 188pt }
+#effects h2 { margin-top: 13pt }
+#effects .callout { margin-bottom: 12pt }
+#finish h2 { margin-top: 21pt }
+.check { margin-top: 10pt }
+.toggles { width: 240pt; flex: none }
+.toggles .shot { height: 35pt; margin: 5pt 0 }
+.toggles img { margin-top: -259pt }
+.check-labels { flex: 1; font-size: 12pt }
+.check-labels b { color: var(--ink) }
+.legend { display: flex; gap: 11pt; margin: 4pt 0; font-size: 11pt }
+.legend span::before { content: ""; display: inline-block; width: 9pt; height: 9pt; background: #6d9c40; border-radius: 3pt; margin-right: 4pt }
+.legend span:nth-child(2)::before { background: #5832d7 }
+.legend span:nth-child(3)::before { background: #ee3fac }
+.compare .shot { width: 240pt; height: 74pt }
+.compare img { margin-top: -34pt }
+.compare p { font-size: 12pt; line-height: 1.6 }
+.export-tab .shot { width: 240pt }
+.export-tab p { font-size: 12pt }
+.export { margin-top: 12pt }
+.export > .shot { width: 296pt }
+.export .desc { font-size: 12pt; flex: 1 }
+.export .desc .shot { width: 226pt; margin-top: 10pt }
+#finish .callout { margin-top: 16pt }
