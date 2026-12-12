@@ -3,7 +3,7 @@
 **Windows PC의 Claude 앱에서 코드 모드를 열고 아래 문장만 보내세요.** 이 컴퓨터에서 작업하는 로컬 모드를 선택하세요.
 
 ```text
-https://github.com/wonhp1/velour-windows 를 이 PC에 내려받고 CLAUDE.md를 읽어줘. 벨루어 설치부터 Premiere에서 한국어 피부 보정과 내보내기 테스트까지 진행해줘.
+https://github.com/wonhp1/velour-windows 내려받고 CLAUDE.md를 읽어줘. 벨루어 설치부터 Premiere에서 한국어 피부 보정과 내보내기 테스트까지 진행해줘.
 ```
 
 이미 이 폴더를 Claude Code로 열었다면 **“벨루어 설치하고 테스트해줘”** 라고 하세요.
@@ -12,6 +12,8 @@ https://github.com/wonhp1/velour-windows 를 이 PC에 내려받고 CLAUDE.md를
 - **설치 파일** · 공개 저장소에는 도구와 안내만 있습니다. 원본 시험판은 [접근 권한이 있는 계정의 릴리스](https://github.com/wonhp1/velour-windows-assets/releases/tag/v1.2.0)에서 받습니다. 직접 받은 동일한 ZIP도 사용할 수 있습니다.
 - **직접 할 일** · 작업을 저장하고 필요할 때 GitHub·Adobe 로그인과 Windows 관리자 승인을 직접 합니다. 비밀번호나 인증 코드를 채팅에 쓰지 마세요.
 - **처음 보정할 영상** · 정면 얼굴이 잘 보이는 짧은 클립을 PC에 준비하세요. 테스트 파일과 결과는 사용자의 PC에 둡니다.
+
+[한 장짜리 한국어 PDF 보기](docs/Velour-Windows-KO.pdf)
 
 ## 설치 확인
 

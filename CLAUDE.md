@@ -30,7 +30,7 @@ if ($job.ExitCode -ne 0) { throw '관리자 설치가 완료되지 않았습니�
 .\Velour.ps1 -Action Verify
 ```
 
-- 실행 정책, SmartScreen, Windows 보안, Adobe PlayerDebugMode를 임의로 변경하거나 우회하지 않는다. 스크립트 실행이 차단되면 원인을 알리고 검토받는다. 파일 복사는 아래 두 곳에만 한다. 이미 있는 패널이나 효과가 다르면 덮어쓰지 않는다.
+- 실행 정책, SmartScreen, Windows 보안, Adobe PlayerDebugMode를 임의로 변경하거나 우회하지 않는다. 스크립트 실행이 차단되면 우회하지 않는다. PC 정책상 허용되는 경우에만 파일 탐색기와 기본 제공 해시 검사 기능으로 같은 검사를 수행한다. ZIP 원본과 checksums.json에 있는 11개 파일을 모두 대조하고, 빈 대상에만 복사한다. 기존 설치가 있거나 하나라도 검증할 수 없으면 멈춘다. 파일 복사는 아래 두 곳에만 한다. 이미 있는 패널이나 효과가 다르면 덮어쓰지 않는다.
   - Velour → `%ProgramFiles%\Adobe\Common\Plug-ins\7.0\MediaCore\Velour`
   - panel → `%CommonProgramFiles(x86)%\Adobe\CEP\extensions\kosh.velour`
 - 설치 후 일반 권한으로 Verify를 확인한다. 일치하면 파일 설치만 통과다. 패널과 영상 처리는 아래에서 직접 검증한다.

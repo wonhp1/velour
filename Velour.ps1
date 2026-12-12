@@ -20,7 +20,7 @@ if (!(Test-VelourX64 $native ([Environment]::Is64BitProcess))) {
 }
 $os = Get-CimInstance Win32_OperatingSystem
 if ([version]$os.Version -lt [version]'10.0' -or $os.ProductType -ne 1) {
-    if ($Action -ne 'Check') { throw '배포본이 지정한 Windows 10 또는 11 PC에서 사용하세요.' }
+    if ($Action -ne 'Check') { throw 'VELOUR_OS_UNSUPPORTED  배포본이 지정한 Windows 10 또는 11 PC에서 사용하세요.' }
     Write-Warning 'Windows 10 또는 11 PC에서만 설치 가능합니다. 여기서는 환경만 조회합니다.'
 }
 Write-Host "Windows $($os.Version) / $native / 메모리 $([math]::Round($os.TotalVisibleMemorySize/1MB,1)) GB"
@@ -59,7 +59,7 @@ if ($dev.Count) { Write-Host "기존 패널 개발 설정이 켜진 CSXS 버전 
 else { Write-Warning '서명 없는 패널이 안 보일 수 있습니다. Premiere의 창 > 효과에서 Velour를 검색할 수 있습니다.' }
 Write-Host '이 도구는 레지스트리와 보안 설정을 변경하지 않습니다.'
 if ($Action -eq 'Check') {
-    if ($conflict -or !$hosts.Count -or $os.ProductType -ne 1 -or [version]$os.Version -lt [version]'10.0') { throw '위 환경 확인 결과를 먼저 해결하세요.' }
+    if ($conflict -or !$hosts.Count -or $os.ProductType -ne 1 -or [version]$os.Version -lt [version]'10.0') { throw 'VELOUR_CHECK_BLOCKED  위 환경 확인 결과를 먼저 해결하세요.' }
     Write-Host '환경 조회 완료. Premiere 편집 화면, GPU 지원과 라이선스는 앱에서 별도로 확인하세요.'
     return
 }
