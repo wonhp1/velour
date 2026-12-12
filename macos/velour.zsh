@@ -7,10 +7,11 @@ lib=${0:A:h}
 repo=${lib:h}
 source "$lib/core.zsh"
 action=${1:-Check}
-[[ "$#" -le 2 ]] || fail '사용법: sh setup.sh Detect|Check|Fetch|Inspect|Install|Verify [DMG]'
+[[ "$#" -le 2 ]] || fail '사용법: sh setup.sh Detect|Check|Fetch|Inspect|Install|Verify|PatchKorean [DMG]'
 case "$action" in
     Detect|Check|Fetch|Inspect|Install|Verify) ;;
-    *) fail '지원하지 않는 명령입니다. Detect, Check, Fetch, Inspect, Install, Verify 중에서 고르세요.' ;;
+    PatchKorean) [[ "$#" == 1 ]] || fail 'PatchKorean에는 파일 경로를 지정하지 않습니다.' ;;
+    *) fail '지원하지 않는 명령입니다. Detect, Check, Fetch, Inspect, Install, Verify, PatchKorean 중에서 고르세요.' ;;
 esac
 [[ $(/usr/bin/uname -s) == Darwin ]] || fail '이 스크립트는 Mac 전용입니다.'
 arch=$(/usr/bin/uname -m)
@@ -22,7 +23,7 @@ print -r -- "OS=macOS CPU=$arch macOS=$version"
 [[ "$action" != Detect ]] || exit 0
 
 dmg_hash=ffd1d87c791dd6bb5c9e0a48bde1cc1c8fd7a44918c3550babc909a3d47aad79
-panel_patch=c96c9c91496c19e48a96bd925216fbfe7da2b276df5da0f3507837f798edb516
+backup_root="$HOME/Library/Application Support/VelourPanelBackups"
 dmg_name=Velour_1.2.0.dmg
 dmg_url="https://github.com/wonhp1/velour-windows/releases/download/v1.2.0-mac/$dmg_name"
 effect_rel='Common/Plug-ins/7.0/MediaCore/Velour.plugin'
@@ -58,6 +59,20 @@ video_app_open() {
     /usr/bin/pgrep -f '/Adobe (Premiere|Media Encoder|After Effects)[^/]*\.app/Contents/MacOS/(Adobe Premiere|Adobe Media Encoder|After Effects)' >/dev/null
 }
 
+if [[ "$action" == PatchKorean ]]; then
+    check_premiere
+    (( EUID != 0 )) || fail '기본 사용자로 실행하세요.'
+    read_installed
+    check_conflicts
+    if [[ "$panel_state" == known-patch && "$effect_state" == match ]]; then
+        print '이미 맥 한글 호환 수정본입니다. 변경하지 않습니다.'
+        exit 0
+    fi
+    video_app_open && fail '먼저 Adobe 영상 앱에서 작업을 저장하고 앱을 종료하세요.'
+    update_korean_panel
+    exit 0
+fi
+
 if [[ "$action" == Check || "$action" == Install || "$action" == Verify ]]; then
     check_premiere
     if [[ "$action" == Verify ]]; then verify_installed; exit 0; fi
@@ -65,6 +80,9 @@ if [[ "$action" == Check || "$action" == Install || "$action" == Verify ]]; then
     check_conflicts
     if [[ "$effect_state" == match && "$panel_state" != missing ]]; then
         print '이미 설치되어 있습니다. 다시 설치하지 않습니다.'
+        if [[ "$panel_state" == match ]]; then
+            print '배포본의 원본 패널입니다. 한글 호환 수정은 sh setup.sh PatchKorean으로 별도 적용할 수 있습니다.'
+        fi
         exit 0
     fi
     if video_app_open; then
@@ -111,6 +129,8 @@ fi
 check_dmg "$dmg"
 print -r -- "DMG SHA-256 일치 / $dmg"
 if [[ "$action" == Fetch ]]; then exit 0; fi
+check_korean_host
+print '맥 한글 호환 파일 SHA-256 일치'
 
 tempdir=$(/usr/bin/mktemp -d "${TMPDIR:-/private/tmp}/velour.XXXXXXXX")
 /bin/cp "$dmg" "$tempdir/source.dmg"
