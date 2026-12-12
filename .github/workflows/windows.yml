@@ -1,0 +1,29 @@
+name: Windows installer checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Windows PowerShell 5.1 with dummy files
+        shell: powershell
+        run: .\tests\Smoke.ps1
+      - name: PowerShell 7 with dummy files
+        shell: pwsh
+        run: .\tests\Smoke.ps1
+      - name: Test detection on a PC without Premiere
+        shell: powershell
+        run: |
+          try { .\Velour.ps1 -Action Check }
+          catch {
+            if ($_.Exception.Message -notlike '*환경 확인*') { throw }
+            Write-Output 'Premiere missing - correctly stopped before writing files'
+          }

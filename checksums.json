@@ -1,0 +1,17 @@
+{
+  "version": "1.2.0",
+  "zip": "b2e8905e74cdd7f1e23a95011c93c70d6f79687ba3b70e59b239cc6e00eb1834",
+  "files": {
+    "panel/css/style.css": "1f368f2906139feb4ed320dcb47209be7fc98c86f9ab804e60a91c4d7291971d",
+    "panel/CSXS/manifest.xml": "5d63acb4b1d7e13047b522c0858c87baeb3518bdb2143aeeaf1d28acf21a3f37",
+    "panel/index.html": "c3fd429728ecf2fa0ec33d082d016b3d203817da258e3b2cab7a6cc8b98150b8",
+    "panel/js/CSInterface.js": "c2ce46ec3069d55c2bb2a03a5c9bc96b99551a9ab9714a2c877c3fe65489d3be",
+    "panel/js/main.js": "76d2fc3e0825cbb2a1bd79b2e177a4a05b67d4e734bea83aba9beeb918502509",
+    "panel/jsx/host.jsx": "79ea02987095a28facb35baa3675ed1467a23b448b21239102b239ac0ba79d14",
+    "Velour/face_detector.tflite": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+    "Velour/face_landmarks_detector.tflite": "c7d54204ce0448474c7f3fa9af494787c0965cbdd6f20fc72867e43046bd43d5",
+    "Velour/selfie_multiclass_256x256.tflite": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+    "Velour/tensorflowlite_c.dll": "13e904942c4fb7b1b57a295effe21925c63418e767d959a732afa8550c110713",
+    "Velour/Velour.aex": "d5373d4e4e55e5aaa031e36d93ce46a2df04d4d299c85f3dbf63e3884eb17baa"
+  }
+}
