@@ -115,6 +115,8 @@ if [[ "$action" == Fetch ]]; then exit 0; fi
 tempdir=$(/usr/bin/mktemp -d "${TMPDIR:-/private/tmp}/velour.XXXXXXXX")
 /bin/cp "$dmg" "$tempdir/source.dmg"
 check_dmg "$tempdir/source.dmg"
+# macOS 26의 diskutil은 마운트 지점이 미리 존재해야 한다.
+/bin/mkdir "$tempdir/mount"
 if /usr/sbin/diskutil image attach -help 2>&1 | /usr/bin/grep -- '--mountPoint' >/dev/null; then
     /usr/sbin/diskutil image attach --readOnly --nobrowse --mountPoint "$tempdir/mount" "$tempdir/source.dmg" >/dev/null
 else
