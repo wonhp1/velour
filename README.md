@@ -35,7 +35,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Velour.ps1 -Action Install
 
 Claude는 [첫 단계](CLAUDE.md)에서 운영체제와 CPU를 확인합니다. [맥용 절차](docs/mac.md) 또는 [윈도우용 절차](docs/windows.md)에 따라 해당 파일만 받고 원본과 내부 파일의 SHA-256을 대조합니다. 기존 설치가 일치하면 다시 설치하지 않습니다. 다른 파일이 있으면 덮어쓰지 않습니다.
 
-설치 도구는 Premiere 효과와 패널만 복사합니다. Mac용 추가 명령어 도구와 Claude 스킬은 설치하지 않습니다. 두 원본에는 개발자 서명이 없는 구성 요소가 있습니다. 설치 도구는 기존 AI Retouch와 Velour를 삭제하거나 패널 보안 설정을 바꾸지 않습니다. 보안 경고가 뜨면 출처를 확인하세요.
+설치 도구는 Premiere 효과와 패널만 복사합니다. 한국어 Windows에서는 효과 이름이 깨지지 않도록 Velour.aex 안의 한글 이름 44개를 CP949로 바꿔 설치하고, 바뀐 파일도 SHA-256으로 확인합니다. Mac용 추가 명령어 도구와 Claude 스킬은 설치하지 않습니다. 두 원본에는 개발자 서명이 없는 구성 요소가 있습니다. 설치 도구는 기존 AI Retouch와 Velour를 삭제하거나 패널 보안 설정을 바꾸지 않습니다. 보안 경고가 뜨면 출처를 확인하세요.
 
 ## 설치 확인
 

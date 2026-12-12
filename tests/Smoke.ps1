@@ -64,6 +64,31 @@ try {
     $dest.Velour=Join-Path $root 'new/Velour'
     Assert-Rejected { Install-VelourFiles $base $dest $manifest } 'reject before partial install' '기존 파일'
     Assert-True (!(Test-Path -LiteralPath $dest.Velour)) 'no partial copy'
+    # 한국어 이름 변환: UTF-8 문자열만 CP949로 바꾸고 길이와 다른 바이트는 그대로 둔다.
+    $names=Join-Path $root 'names.bin'
+    $utf8=[Text.Encoding]::UTF8
+    $raw=[byte[]](@(0x4D,0x5A,0x00) + $utf8.GetBytes('피부 매끄럽게') + @(0x00) + [Text.Encoding]::ASCII.GetBytes('Koshi') + @(0x00) + $utf8.GetBytes('이마·미간 주름') + @(0x00,0x7F))
+    [IO.File]::WriteAllBytes($names,$raw)
+    $spec=[pscustomobject]@{ start='3'; end=('{0:X}' -f ($raw.Length - 1)) }
+    Assert-True ((Convert-VelourNamesToCp949 $names $spec) -eq 2) 'two Korean names converted'
+    $out=[IO.File]::ReadAllBytes($names)
+    $cp=Get-VelourCp949
+    Assert-True ($out.Length -eq $raw.Length -and $out[0] -eq 0x4D -and $out[-1] -eq 0x7F) 'size and outside bytes kept'
+    Assert-True ($cp.GetString($out,3,13).TrimEnd([char]0) -eq '피부 매끄럽게') 'CP949 name readable'
+    Assert-True ([Text.Encoding]::ASCII.GetString($out,23,5) -eq 'Koshi') 'ASCII name untouched'
+    Assert-True ((Resolve-VelourNameEncoding 'Auto' '949') -eq 'CP949' -and (Resolve-VelourNameEncoding 'Auto' '65001') -eq 'UTF8' -and (Resolve-VelourNameEncoding 'UTF8' '949') -eq 'UTF8') 'encoding choice'
+    # 이전 구성(다른 이름 인코딩)으로 설치된 폴더는 교체하고, 모르는 파일은 그대로 둔다.
+    $dest=[ordered]@{Velour=(Join-Path $root 'up/Velour');panel=(Join-Path $root 'up/kosh.velour')}
+    Install-VelourFiles $base $dest $manifest
+    $next=$manifest | ConvertTo-Json -Depth 6 | ConvertFrom-Json
+    $src2=Join-Path $root 'src2'
+    Copy-Item -LiteralPath $base -Destination $src2 -Recurse
+    [IO.File]::WriteAllText((Join-Path $src2 'Velour/Velour.aex'),'fixture cp949')
+    $next.files.'Velour/Velour.aex'=(Get-FileHash -LiteralPath (Join-Path $src2 'Velour/Velour.aex') -Algorithm SHA256).Hash
+    Assert-Rejected { Install-VelourFiles $src2 $dest $next } 'unknown old install kept' '기존 파일'
+    Install-VelourFiles $src2 $dest $next @($manifest)
+    Assert-True ((Get-VelourState $dest.Velour 'Velour' $next) -eq 'match') 'outdated install replaced'
+    Assert-True (@(Get-ChildItem -LiteralPath (Join-Path $root 'up') -Directory).Count -eq 2) 'no leftover old or stage folders'
     if ($env:OS -eq 'Windows_NT') {
         $junction=Join-Path $root 'redirect'
         New-Item -ItemType Junction -Path $junction -Target $dest.panel | Out-Null

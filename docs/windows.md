@@ -13,6 +13,7 @@
 - 먼저 이 폴더 아래 input과 사용자의 다운로드 폴더에서 Velour 1.2.0 Windows ZIP만 확인한다. 가지고 있는 ZIP은 아래 명령에 `-Zip '절대 경로'`를 추가해 사용한다. 다른 출처에서 파일을 검색하지 않는다.
 - 없으면 `.\Velour.ps1 -Action Fetch`로 공개 릴리스에서 원본을 받는다. GitHub 로그인이나 GitHub CLI 설치는 필요 없다. 원본 SHA-256은 `b2e8905e74cdd7f1e23a95011c93c70d6f79687ba3b70e59b239cc6e00eb1834`이다.
 - 자동 다운로드가 실패하면 [같은 공개 ZIP](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip)을 사용한다. GitHub에서 제공하는 소스 코드 압축 파일과 구분한다. 로그인이나 토큰은 요청하지 않는다. 내려받은 ZIP은 반드시 아래 절차로 검증한다.
+- 원본 Velour.aex의 효과 이름은 UTF-8이라 시스템 코드 페이지가 949인 한국어 Windows의 Premiere에서 깨진다. 설치 도구는 이때 원본을 검증한 뒤 이름 44개만 CP949로 바꾸고, 결과를 checksums.json의 `cp949.sha256`과 대조한다. 다른 바이트와 파일 크기는 바뀌지 않는다. Check 출력의 `효과 이름` 줄에서 선택된 방식을 확인할 수 있고, `-NameEncoding UTF8` 또는 `CP949`로 직접 정할 수 있다. 다른 방식으로 설치된 같은 버전은 `outdated`로 표시되며 Install이 교체한다.
 - `.\Velour.ps1 -Action Inspect`로 ZIP과 내부 파일 11개를 검증한다. 해시가 다르면 중단하고 체크섬을 바꾸지 않는다. 원본 Install_Velour.bat은 이전 버전과 AI Retouch를 제거하고 여러 버전의 서명 없는 패널 허용 설정을 켜므로 실행하지 않는다.
 
 ## 3. 사용자 승인 후 파일 설치

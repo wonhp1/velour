@@ -1,6 +1,13 @@
 {
   "version": "1.2.0",
   "zip": "b2e8905e74cdd7f1e23a95011c93c70d6f79687ba3b70e59b239cc6e00eb1834",
+  "cp949": {
+    "file": "Velour/Velour.aex",
+    "start": "A065A",
+    "end": "A0A1C",
+    "strings": 44,
+    "sha256": "35b888ea670f3e7d33fe58de40eb3ef1856f3b1ea6af96dafc717bcd2841ead8"
+  },
   "files": {
     "panel/css/style.css": "1f368f2906139feb4ed320dcb47209be7fc98c86f9ab804e60a91c4d7291971d",
     "panel/CSXS/manifest.xml": "5d63acb4b1d7e13047b522c0858c87baeb3518bdb2143aeeaf1d28acf21a3f37",

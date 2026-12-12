@@ -54,6 +54,8 @@ jobs:
             Save-VelourTrial $zip $m
             $null = Expand-VelourPackage $zip (Join-Path $temp 'inspection') $m
             Write-Host 'Public ZIP SHA-256 and 11 payload hashes verified'
+            $null = Expand-VelourPackage $zip (Join-Path $temp 'cp949') $m (Get-VelourTargetManifest $m 'CP949')
+            Write-Host 'CP949 effect names converted and verified'
           } finally {
             if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
           }

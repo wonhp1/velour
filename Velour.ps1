@@ -5,6 +5,9 @@ param(
     [string]$Action = 'Check',
     [string]$Zip,
     [string]$PremiereExe,
+    # Auto: 시스템 코드 페이지가 949(한국어)이면 효과 이름을 CP949로, 그 밖에는 원본 UTF-8로 설치한다.
+    [ValidateSet('Auto','UTF8','CP949')]
+    [string]$NameEncoding = 'Auto',
     [string]$Dmg
 )
 $ErrorActionPreference = 'Stop'
@@ -58,15 +61,30 @@ foreach ($app in $hosts) { Write-Host "Premiere $($app.VersionInfo.FileVersion) 
 if (!$hosts.Count) { Write-Warning 'Premiere 2022 이상을 찾지 못했습니다. 사용자 지정 위치라면 -PremiereExe로 실제 실행 파일을 지정하세요.' }
 $running = @(Get-Process -Name 'Adobe Premiere Pro','Adobe Premiere','Adobe Media Encoder','AfterFX' -ErrorAction SilentlyContinue)
 if ($running.Count) { Write-Warning 'Adobe 영상 앱이 열려 있습니다. 설치 전에 작업을 저장하고 직접 종료하세요.' }
+$codePage = Get-VelourAnsiCodePage
+$encoding = Resolve-VelourNameEncoding $NameEncoding $codePage
+$target = Get-VelourTargetManifest $manifest $encoding
+# 다른 이름 인코딩으로 설치된 같은 버전은 알려진 구성이므로 교체할 수 있다.
+$alternates = @(@('UTF8','CP949') | Where-Object { $_ -ne $encoding } | ForEach-Object { Get-VelourTargetManifest $manifest $_ })
+Write-Host "시스템 코드 페이지 $codePage / 효과 이름 $encoding"
+if ($encoding -eq 'UTF8' -and $codePage -ne '65001') {
+    Write-Warning '한국어가 아닌 Windows에서는 효과 이름의 한글이 깨져 보일 수 있습니다. 기능에는 영향이 없습니다.'
+}
 $conflict = (Test-Path -LiteralPath $localPanel) -or (Test-Path -LiteralPath (Join-Path $core 'Velour.aex'))
 if ($conflict) { Write-Warning '사용자 패널 또는 별도 Velour 효과가 있어 중복 설치를 중단합니다.' }
 $matched = 0
+$outdated = 0
 foreach ($part in $targets.Keys) {
-    $state = Get-VelourState $targets[$part] $part $manifest
+    $state = Get-VelourState $targets[$part] $part $target
+    if ($state -eq 'conflict' -and @($alternates | Where-Object { (Get-VelourState $targets[$part] $part $_) -eq 'match' }).Count) {
+        $state = 'outdated'
+    }
     Write-Host "$part = $state / $($targets[$part])"
     if ($state -eq 'match') { $matched++ }
+    if ($state -eq 'outdated') { $outdated++ }
     if ($state -eq 'conflict') { $conflict = $true }
 }
+if ($outdated) { Write-Warning '이 PC에 맞지 않는 이름 인코딩의 Velour가 설치되어 있습니다. Install로 교체할 수 있습니다.' }
 $dev = @(9..14 | Where-Object {
     $p = Get-ItemProperty -LiteralPath "HKCU:\Software\Adobe\CSXS.$_" -ErrorAction SilentlyContinue
     $p -and $p.PSObject.Properties['PlayerDebugMode'] -and $p.PlayerDebugMode -eq '1'
@@ -106,7 +124,7 @@ if ($Action -eq 'Install') {
             Save-VelourTrial $Zip $manifest
         }
         Assert-VelourZip $Zip $manifest
-        $installArgs = @{ Script = $PSCommandPath; Zip = (Resolve-Path -LiteralPath $Zip).Path }
+        $installArgs = @{ Script = $PSCommandPath; Zip = (Resolve-Path -LiteralPath $Zip).Path; NameEncoding = $encoding }
         if ($PremiereExe) { $installArgs.PremiereExe = (Resolve-Path -LiteralPath $PremiereExe).Path }
         Write-Host '관리자 승인 창(UAC)이 열립니다. 직접 [예]를 눌러 주세요.'
         Invoke-VelourElevatedInstall @installArgs
@@ -117,10 +135,10 @@ if ($Action -eq 'Install') {
 Assert-VelourZip $Zip $manifest
 $tempDir = Join-Path ([IO.Path]::GetTempPath()) ('Velour-' + [guid]::NewGuid().ToString('N'))
 try {
-    $source = Expand-VelourPackage $Zip $tempDir $manifest
+    $source = Expand-VelourPackage $Zip $tempDir $manifest $target
     Write-Host 'ZIP과 내부 파일 11개의 SHA-256 일치. 원본 배치 파일은 실행하지 않습니다.'
     if ($Action -eq 'Install') {
-        Install-VelourFiles $source $targets $manifest
+        Install-VelourFiles $source $targets $target $alternates
         Write-Host '파일 복사와 검증을 마쳤습니다. Premiere에서 효과와 패널을 각각 시험하세요.'
     }
 } finally {

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  docs/Velour-Windows-KO.pdf 원본. 수정 후 저장소 루트에서 PDF로 다시 만든다.
+  "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --no-pdf-header-footer --print-to-pdf=docs\Velour-Windows-KO.pdf docs\src\windows-guide.html
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Velour 1.2 | Windows에서 Claude Code로 설치하기</title>
+<meta name="author" content="Velour Windows">
+<meta name="description" content="Windows용 Premiere에 Velour를 설치하고 첫 보정을 확인하는 한 장 안내서">
+<style>
+  @page { size: 660pt 884pt; margin: 0; }
+  :root {
+    --accent: #066557;
+    --ink: #112c37;
+    --body: #3e5262;
+    --tint: #e6f6f1;
+    --rule: #ccddd9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 660pt; height: 884pt; }
+  body {
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    color: var(--body);
+    word-break: keep-all;
+    padding: 26pt 36pt 0;
+    position: relative;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  .eyebrow { display: flex; align-items: center; gap: 10pt; color: var(--accent); font-size: 12pt; font-weight: 700; letter-spacing: .3pt; }
+  .eyebrow::before { content: ""; width: 23pt; height: 6pt; border-radius: 3pt; background: var(--accent); }
+  h1 { color: var(--ink); font-size: 30pt; font-weight: 700; letter-spacing: -.6pt; margin-top: 10pt; }
+  .lede { font-size: 13.5pt; margin-top: 10pt; }
+  .step { display: flex; align-items: center; gap: 12pt; margin-top: 21pt; }
+  .num { width: 31pt; height: 28pt; border-radius: 6pt; background: var(--accent); color: #fff; font-size: 13.5pt; font-weight: 700; display: grid; place-items: center; }
+  h2 { color: var(--ink); font-size: 18.5pt; font-weight: 700; letter-spacing: -.3pt; }
+  .text { font-size: 13pt; line-height: 1.75; margin-top: 10pt; }
+  .prompt { background: var(--tint); border-radius: 12pt; padding: 16pt 18pt 14pt; margin-top: 12pt; }
+  .prompt p { color: var(--ink); font-size: 13pt; font-weight: 700; line-height: 1.95; letter-spacing: -.2pt; }
+  .links { display: flex; justify-content: space-between; margin-top: 10pt; color: var(--accent); font-size: 12pt; font-weight: 700; }
+  .links a::after { content: "  〉"; }
+  .note { font-size: 12.3pt; line-height: 1.7; margin-top: 9pt; }
+  .manual { border: 1pt solid var(--rule); border-radius: 10pt; padding: 8pt 14pt; margin-top: 10pt; font-size: 11.2pt; line-height: 1.6; }
+  .manual b { color: var(--ink); }
+  .manual code { display: block; font-family: Consolas, "Cascadia Mono", monospace; font-size: 10.6pt; color: var(--ink); background: #f3f7f6; border-radius: 5pt; padding: 5pt 8pt; margin: 4pt 0; white-space: nowrap; }
+  .check { display: flex; gap: 20pt; margin-top: 14pt; }
+  .check figure { flex: 0 0 262pt; }
+  .check img { width: 262pt; display: block; border-radius: 8pt; }
+  .check figcaption { font-size: 10pt; margin-top: 6pt; line-height: 1.5; }
+  .check h3 { color: var(--ink); font-size: 14.5pt; font-weight: 700; }
+  .check h3.alt { color: var(--accent); margin-top: 14pt; }
+  .check ol { list-style: none; counter-reset: s; margin-top: 6pt; }
+  .check li { counter-increment: s; font-size: 12pt; line-height: 1.6; padding-left: 17pt; position: relative; margin-top: 3pt; }
+  .check li::before { content: counter(s); position: absolute; left: 0; top: 3pt; width: 12pt; height: 12pt; border-radius: 6pt; background: var(--accent); color: #fff; font-size: 8pt; font-weight: 700; display: grid; place-items: center; line-height: 1; }
+  .check p.small { font-size: 12pt; line-height: 1.65; margin-top: 5pt; }
+  footer { position: absolute; left: 36pt; right: 36pt; bottom: 30pt; border-top: 1pt solid var(--rule); padding-top: 12pt; display: flex; justify-content: space-between; font-size: 10.5pt; }
+  footer .right { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">Velour 1.2&nbsp;&nbsp;/&nbsp;&nbsp;Windows x64 시험판</div>
+  <h1>Claude Code로 벨루어 설치하기</h1>
+  <p class="lede">Intel·AMD 64비트 PC에서 Windows용 Premiere가 열리는지 먼저 확인하세요.</p>
+
+  <div class="step"><span class="num">1</span><h2>Claude 앱에서 코드 모드를 엽니다</h2></div>
+  <p class="text">상단의 〈/〉 아이콘을 누르고 이 컴퓨터의 로컬 폴더를 고르세요. 빈 폴더도 괜찮습니다.</p>
+
+  <div class="step"><span class="num">2</span><h2>아래 문장을 복사해서 보냅니다</h2></div>
+  <div class="prompt">
+    <p>https://github.com/wonhp1/velour-windows 내려받고 CLAUDE.md를 읽어줘.<br>
+    내 OS와 CPU를 먼저 감지하고 벨루어 설치부터 Premiere 보정 테스트까지 해줘.</p>
+    <div class="links">
+      <a href="https://github.com/wonhp1/velour-windows">GitHub에서 안내 열기</a>
+      <a href="https://github.com/wonhp1/velour-windows#windows%EC%97%90%EC%84%9C-%EC%A7%81%EC%A0%91-%EC%84%A4%EC%B9%98">Claude 없이 직접 설치하기</a>
+    </div>
+  </div>
+  <p class="note">Claude가 OS를 확인하고 윈도우용 ZIP만 받아 검증한 뒤 설치합니다.<br>
+  관리자 승인과 Adobe 로그인은 직접 하고, 채팅창에는 암호를 쓰지 마세요.<br>
+  서명 없는 시험판입니다. 출처와 변경 사항을 확인하세요.</p>
+  <div class="manual">
+    <b>Claude 없이 설치할 때</b> · Premiere를 저장하고 닫은 뒤, 저장소 폴더의 PowerShell에서 실행하세요.
+    <code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Velour.ps1 -Action Install</code>
+    ZIP 안의 Install_Velour.bat는 기존 AI Retouch를 지우고 보안 설정을 바꾸므로 실행하지 마세요.
+  </div>
+
+  <div class="step"><span class="num">3</span><h2>Premiere에서 보정이 되는지 확인합니다</h2></div>
+  <div class="check">
+    <figure>
+      <img src="effect-controls-windows.jpg" alt="Windows Premiere의 효과 컨트롤에 표시된 Velour 한글 항목">
+      <figcaption>Windows Premiere Pro 2027의 효과 컨트롤. 한국어 Windows에서도 설치 도구가 이름을 맞춰 한글이 깨지지 않습니다.</figcaption>
+    </figure>
+    <div>
+      <h3>영상 클립을 한 개 선택하세요.</h3>
+      <ol>
+        <li>‘창 〉 효과’에서 Velour를 찾아 클립에 끌어 놓으세요.</li>
+        <li>‘효과 컨트롤 〉 피부’에서 ‘피부 매끄럽게’를 40으로 바꾸세요. 얼굴에 따라 변화가 작을 수 있습니다.</li>
+        <li>‘인식 영역 보기’로 얼굴을 확인한 뒤 꼭 끄세요.</li>
+      </ol>
+      <h3 class="alt">패널은 선택 사항입니다</h3>
+      <p class="small">‘창 〉 확장명(또는 확장) 〉 Velour’ 패널은 서명이 없어 Windows에서 열리지 않을 수 있습니다. 모든 값은 효과 컨트롤에서 조절할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Velour&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Windows 10·11&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Premiere Pro 2022 이상</span>
+    <span class="right">한 장으로 시작하기&nbsp;&nbsp;&nbsp;&nbsp;1 / 1</span>
+  </footer>
+</body>
+</html>
