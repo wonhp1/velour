@@ -25,7 +25,7 @@ print -r -- "OS=macOS CPU=$arch macOS=$version"
 dmg_hash=ffd1d87c791dd6bb5c9e0a48bde1cc1c8fd7a44918c3550babc909a3d47aad79
 backup_root="$HOME/Library/Application Support/VelourPanelBackups"
 dmg_name=Velour_1.2.0.dmg
-dmg_url="https://github.com/wonhp1/velour-windows/releases/download/v1.2.0-mac/$dmg_name"
+dmg_url="https://github.com/wonhp1/velour/releases/download/v1.2.0-mac/$dmg_name"
 effect_rel='Common/Plug-ins/7.0/MediaCore/Velour.plugin'
 panel_rel='CEP/extensions/kosh.velour'
 effect="/Library/Application Support/Adobe/$effect_rel"

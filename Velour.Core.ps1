@@ -265,7 +265,7 @@ function Invoke-VelourElevatedInstall([string]$Script, [string]$Zip, [string]$Pr
 }
 
 function Save-VelourTrial([string]$Zip, $Manifest) {
-    $url = 'https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip'
+    $url = 'https://github.com/wonhp1/velour/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip'
     $dir = [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($Zip))
     Assert-VelourPath $dir
     [void][IO.Directory]::CreateDirectory($dir)

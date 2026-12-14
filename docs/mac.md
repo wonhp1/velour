@@ -21,7 +21,7 @@
 
 ## 2. 원본 확인
 
-- `sh ./setup.sh Fetch`를 실행한다. 저장소의 input, 사용자의 다운로드 폴더, 저장소 루트에서 Velour_1.2.0.dmg를 먼저 확인하고, 없으면 [공개 릴리스의 원본](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0-mac/Velour_1.2.0.dmg)을 받는다. 사용자가 다른 경로를 지정한 경우 Fetch, Inspect, Install 명령의 마지막 인자에 해당 경로를 따옴표로 감싸 넣는다.
+- `sh ./setup.sh Fetch`를 실행한다. 저장소의 input, 사용자의 다운로드 폴더, 저장소 루트에서 Velour_1.2.0.dmg를 먼저 확인하고, 없으면 [공개 릴리스의 원본](https://github.com/wonhp1/velour/releases/download/v1.2.0-mac/Velour_1.2.0.dmg)을 받는다. 사용자가 다른 경로를 지정한 경우 Fetch, Inspect, Install 명령의 마지막 인자에 해당 경로를 따옴표로 감싸 넣는다.
 - `sh ./setup.sh Inspect`로 DMG, 원본 효과 8개, 패널 6개, 저장소의 한글 호환 파일을 각각 확인한다. DMG를 읽기 전용으로 열고 임시 폴더에 패키지를 풀어 확인한다. 원본 SHA-256은 `ffd1d87c791dd6bb5c9e0a48bde1cc1c8fd7a44918c3550babc909a3d47aad79`이다. 해시가 다르면 중단한다.
 - 원본 설치 패키지에는 개발자 서명이 없다. 원본 PKG와 제거 명령은 실행하지 않는다. PKG를 직접 실행하면 이전 Velour와 AI Retouch를 지우고, 서명 없는 Adobe 패널을 허용하는 설정과 Claude 스킬을 바꿀 수 있다.
 
