@@ -7,7 +7,7 @@
 Claude 앱의 **코드 모드**에서 이 컴퓨터의 폴더를 고르고 아래 문장을 보내세요. Mac에서도 같은 주소를 사용합니다.
 
 ```text
-https://github.com/wonhp1/velour-windows 내려받고 CLAUDE.md를 읽어줘.
+https://github.com/wonhp1/velour 내려받고 CLAUDE.md를 읽어줘.
 내 컴퓨터에 맞게 벨루어를 설치하고 설정해 줘.
 ```
 
@@ -54,7 +54,7 @@ Claude는 [첫 단계](CLAUDE.md)에서 운영체제와 CPU를 확인합니다. 
 
 설치 도구는 Premiere 효과와 패널만 설치합니다. Mac용 추가 명령어 도구와 Claude 스킬은 설치하지 않습니다. 두 원본에는 개발자 서명이 없는 구성 요소가 있습니다. 기존 AI Retouch를 삭제하거나 패널 보안 설정을 바꾸지 않습니다. 보안 경고가 뜨면 출처를 확인하세요.
 
-원본 다운로드　[Mac DMG](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0-mac/Velour_1.2.0.dmg) · [Windows 시험판 ZIP](https://github.com/wonhp1/velour-windows/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip)
+원본 다운로드　[Mac DMG](https://github.com/wonhp1/velour/releases/download/v1.2.0-mac/Velour_1.2.0.dmg) · [Windows 시험판 ZIP](https://github.com/wonhp1/velour/releases/download/v1.2.0/Velour-1.2.0-Windows-trial.zip)
 
 </details>
 
@@ -67,9 +67,9 @@ Claude는 [첫 단계](CLAUDE.md)에서 운영체제와 CPU를 확인합니다. 
 | --- | --- |
 | Mac 한국어 Premiere | 샘플에 피부 보정, 저장 후 다시 열기, 영상과 소리 내보내기 확인 |
 | Parallels Windows 11 ARM | 별도 진단 환경에서 효과와 모델로 90프레임 처리. Premiere는 GPU 호환성 경고와 기기 활성화 제한으로 편집 화면에 진입하지 못함 |
-| 실제 Windows x64 Premiere | [Windows 테스트 기록](https://github.com/wonhp1/velour-windows/commit/c33a2f9468329a3eb446478a6338cfdd4811cc6a)에서 효과 적용, 한글 항목, 얼굴 인식과 피부 밝기 조절 확인. 프로젝트 재열기와 내보내기는 미확인 |
-| [Mac 자동 검사](https://github.com/wonhp1/velour-windows/actions/workflows/macos.yml) | 운영체제 감지와 임시 폴더 복사 시험. 수동 실행 시 공개 DMG와 내부 파일 14개 검사 |
-| [Windows 자동 검사](https://github.com/wonhp1/velour-windows/actions/workflows/windows.yml) | 테스트 파일로 재설치와 충돌 방지를 검사. 수동 실행 시 공개 원본의 다운로드와 압축 해제, 파일 해시도 검사. Adobe 앱이나 시험판은 실행하지 않음 |
+| 실제 Windows x64 Premiere | [Windows 테스트 기록](https://github.com/wonhp1/velour/commit/c33a2f9468329a3eb446478a6338cfdd4811cc6a)에서 효과 적용, 한글 항목, 얼굴 인식과 피부 밝기 조절 확인. 프로젝트 재열기와 내보내기는 미확인 |
+| [Mac 자동 검사](https://github.com/wonhp1/velour/actions/workflows/macos.yml) | 운영체제 감지와 임시 폴더 복사 시험. 수동 실행 시 공개 DMG와 내부 파일 14개 검사 |
+| [Windows 자동 검사](https://github.com/wonhp1/velour/actions/workflows/windows.yml) | 테스트 파일로 재설치와 충돌 방지를 검사. 수동 실행 시 공개 원본의 다운로드와 압축 해제, 파일 해시도 검사. Adobe 앱이나 시험판은 실행하지 않음 |
 
 [Claude 작업 순서](CLAUDE.md) · [Windows 파일 해시](checksums.json) · [Mac 효과 해시](macos/effect.sha256) · [Mac 패널 해시](macos/panel.sha256) · [Claude Code의 프로젝트 안내 파일](https://code.claude.com/docs/en/memory) · [Adobe Windows ARM 확장 지원 안내](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/winarm-support-for-uxp-plugins.html)
 
